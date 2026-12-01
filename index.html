@@ -1,413 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chloe Thalia Georgiou</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/fonts.css">
-    <style>
-        :root {
-            --text: #333;
-            --text-light: #555;
-            --accent: #1a5276;
-            --link: #1a5276;
-            --link-hover: #2980b9;
-            --bg: #fff;
-            --border: #ccc;
-            --tag-bg: #eef3f7;
-            --tag-text: #1a5276;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: "Computer Modern Serif", "Latin Modern Roman", "CMU Serif", Georgia, serif;
-            font-size: 16px;
-            line-height: 1.65;
-            color: var(--text);
-            background: var(--bg);
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* ── Layout ── */
-        .container {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 50px 24px 60px;
-        }
-
-        /* ── Header ── */
-        header {
-            margin-bottom: 8px;
-        }
-
-        header h1 {
-            font-family: "Computer Modern Serif", Georgia, serif;
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.3px;
-            margin-bottom: 2px;
-        }
-
-        header .subtitle {
-            font-size: 16px;
-            color: var(--text-light);
-            margin-bottom: 0;
-        }
-
-        /* ── Horizontal rule ── */
-        hr {
-            border: none;
-            border-top: 1px solid var(--border);
-            margin: 22px 0;
-        }
-
-        /* ── Two-column top section ── */
-        .top-section {
-            display: flex;
-            gap: 36px;
-            align-items: flex-start;
-        }
-
-        .top-section .about {
-            flex: 1;
-        }
-
-        .top-section .contact-box {
-            flex-shrink: 0;
-            width: 180px;
-            font-size: 14.5px;
-            line-height: 1.6;
-        }
-
-        /* ── Photo ── */
-        .photo-wrap {
-            margin-bottom: 14px;
-        }
-
-        .photo-wrap img {
-            width: 160px;
-            height: 160px;
-            object-fit: cover;
-            object-position: center top;
-            border-radius: 4px;
-            border: 1px solid var(--border);
-            display: block;
-        }
-
-        .contact-box h3 {
-            font-size: 15px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .contact-box ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .contact-box ul li {
-            margin-bottom: 4px;
-        }
-
-        .contact-box ul li a {
-            color: var(--link);
-            text-decoration: none;
-        }
-
-        .contact-box ul li a:hover {
-            color: var(--link-hover);
-            text-decoration: underline;
-        }
-
-        .contact-icon {
-            display: inline-block;
-            width: 16px;
-            text-align: center;
-            margin-right: 4px;
-            font-style: normal;
-        }
-
-        /* ── About ── */
-        .about p {
-            margin-bottom: 10px;
-        }
-
-        /* ── Section headings ── */
-        h2 {
-            font-family: "Computer Modern Serif", Georgia, serif;
-            font-size: 21px;
-            font-weight: 700;
-            margin-bottom: 14px;
-            letter-spacing: -0.2px;
-        }
-
-        /* ── Links ── */
-        a {
-            color: var(--link);
-            text-decoration: none;
-        }
-
-        a:hover {
-            color: var(--link-hover);
-            text-decoration: underline;
-        }
-
-        /* ── Publications ── */
-        .pub-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .pub-list > li {
-            margin-bottom: 18px;
-            padding-left: 0;
-        }
-
-        .pub-title {
-            font-weight: 700;
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        .pub-authors {
-            display: block;
-            font-size: 14.5px;
-            color: var(--text-light);
-            margin-bottom: 2px;
-        }
-
-        .pub-authors .me {
-            font-weight: 700;
-            color: var(--text);
-        }
-
-        .pub-venue {
-            font-size: 14.5px;
-            font-style: italic;
-            color: var(--text-light);
-        }
-
-        .pub-tags {
-            margin-top: 4px;
-        }
-
-        .pub-tag {
-            display: inline-block;
-            font-size: 12.5px;
-            padding: 1px 8px;
-            border-radius: 3px;
-            background: var(--tag-bg);
-            color: var(--tag-text);
-            margin-right: 4px;
-            font-family: "Computer Modern Sans", "Latin Modern Sans", sans-serif;
-        }
-
-        .pub-tag.status-accepted {
-            background: #e8f5e9;
-            color: #2e7d32;
-        }
-
-        .pub-tag.status-wip {
-            background: #fff8e1;
-            color: #f57f17;
-        }
-
-        /* ── Experience / Awards ── */
-        .entry {
-            margin-bottom: 16px;
-        }
-
-        .entry-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-        }
-
-        .entry-title {
-            font-weight: 700;
-        }
-
-        .entry-date {
-            font-size: 14px;
-            color: var(--text-light);
-            font-style: italic;
-            white-space: nowrap;
-        }
-
-        .entry-org {
-            font-size: 14.5px;
-            color: var(--text-light);
-        }
-
-        .entry-detail {
-            font-size: 15px;
-            margin-top: 3px;
-        }
-
-        /* ── Skills tags ── */
-        .skills-row {
-            margin-bottom: 8px;
-        }
-
-        .skills-row strong {
-            font-size: 14.5px;
-        }
-
-        .skill-tag {
-            display: inline-block;
-            font-size: 13px;
-            padding: 1px 8px;
-            border-radius: 3px;
-            background: #f3f3f3;
-            color: var(--text);
-            margin: 2px 3px 2px 0;
-            font-family: "Computer Modern Typewriter", "Latin Modern Mono", monospace;
-        }
-
-        /* ── Footer ── */
-        footer {
-            margin-top: 10px;
-            padding-top: 14px;
-            border-top: 1px solid var(--border);
-            font-size: 13px;
-            color: #999;
-            text-align: center;
-        }
-
-        footer a {
-            color: #999;
-        }
-
-        footer a:hover {
-            color: var(--link-hover);
-        }
-
-        /* ── Responsive ── */
-        @media (max-width: 640px) {
-            .top-section {
-                flex-direction: column-reverse;
-                gap: 16px;
-            }
-            .top-section .contact-box {
-                width: 100%;
-            }
-            .photo-wrap img {
-                width: 120px;
-                height: 120px;
-            }
-            .entry-header {
-                flex-direction: column;
-            }
-            header h1 {
-                font-size: 24px;
-            }
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chloe Thalia Georgiou is a computer science PhD candidate at UC Irvine researching AI security, privacy, and LLM evaluation.">
+    <title>Chloe Thalia Georgiou | UC Irvine</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="site-name" href="./">Chloe Thalia Georgiou</a>
+            <nav aria-label="Main navigation">
+                <a href="#about">About</a>
+                <a href="#publications">Publications</a>
+            </nav>
+        </div>
+    </header>
 
-        <!-- Header -->
-        <header>
-            <h1>Chloe Thalia Georgiou</h1>
-            <div class="subtitle">PhD Student in Computer Science &mdash; University of California, Irvine</div>
-        </header>
-
-        <hr>
-
-        <!-- Top: About + Contact -->
-        <div class="top-section">
-            <div class="about">
-                <p>
-                    I am a PhD student in Computer Science at <a href="https://www.uci.edu/">UC Irvine</a>, advised by
-                    <a href="https://www.ics.uci.edu/~gts/">Prof. Gene Tsudik</a>.
-                    My research is in <strong>security &amp; privacy</strong>&mdash;including LLM security, NLP, network analysis, empirical privacy measurements, and applied cryptography for data rights. My broad interests are in security of AI-powered systems, especially LLM agents and retrieval-augmented pipelines.
-                </p>
-                <p>
-                    I received my B.S. in Computer Science from <a href="https://www.ucr.edu/">UC Riverside</a> in 2024 (GPA 3.90, top 4% of class), where I was a
-                    <a href="#">Chancellor&rsquo;s Research Fellow</a> under Prof. Marek Chrobak.
-                </p>
-            </div>
-
-            <div class="contact-box">
-                <div class="photo-wrap">
-                    <img src="my_photo.png" alt="Chloe Thalia Georgiou">
+    <main class="wrap">
+        <section class="intro" id="about" aria-labelledby="name">
+            <div class="intro-copy">
+                <h1 id="name">Chloe Thalia<br class="name-break"> Georgiou</h1>
+                <p class="affiliation">Computer Science PhD Candidate <span>·</span> UC Irvine</p>
+                <div class="bio">
+                    <p>I’m a PhD candidate in Computer Science at <a href="https://www.uci.edu/">UC Irvine</a>, advised by <a href="https://www.ics.uci.edu/~gts/">Gene Tsudik</a>. I work on <strong>security and privacy in AI systems</strong>, with a focus on evaluating where language models and agents fail and measuring how apps and services handle sensitive data.</p>
+                    <p>Before UCI, I earned my B.S. in Computer Science at <a href="https://www.ucr.edu/">UC Riverside</a>, where I was a Chancellor’s Research Fellow working with Marek Chrobak.</p>
                 </div>
-                <h3>Contact</h3>
-                <ul>
-                    <li><span class="contact-icon">&#9993;</span> <a href="mailto:chloegeorgiou8@gmail.com">chloegeorgiou8@gmail.com</a></li>
-                    <li><span class="contact-icon">&#9742;</span> 909-714-6290</li>
-                    <li><span class="contact-icon">&#128279;</span> <a href="https://linkedin.com/in/chloegeorgiou">LinkedIn</a></li>
-                    <li><span class="contact-icon">&#128187;</span> <a href="https://github.com/chloegeo">GitHub</a></li>
+                <ul class="contact" aria-label="Online profiles">
+                    <li><a href="https://github.com/chloegeo">GitHub</a></li>
+                    <li><a href="https://linkedin.com/in/chloegeorgiou">LinkedIn</a></li>
                 </ul>
             </div>
-        </div>
+            <img class="portrait" src="assets/chloe-georgiou.jpg" width="640" height="786" alt="Portrait of Chloe Thalia Georgiou">
+        </section>
 
-        <hr>
-
-        <!-- Publications -->
-        <h2>Publications</h2>
-        <ul class="pub-list">
-            <li>
-                <span class="pub-title">Consumer Beware! Exploring Data Brokers&rsquo; CCPA Compliance</span>
-                <span class="pub-authors">Elina Van Kempen, Isita Bagayatkar, Pavel Frolikov, <span class="me">Chloe Georgiou</span>, Gene Tsudik</span>
-                <span class="pub-venue">IEEE Symposium on Security &amp; Privacy (S&amp;P), 2026.</span>
-                <div class="pub-tags"><span class="pub-tag status-accepted">Accepted</span></div>
-            </li>
-
-            <li>
-                <span class="pub-title">On HTLC-Based Protocols for Multi-Party Cross-Chain Swaps</span>
-                <span class="pub-authors">Emily Clark, <span class="me">Chloe Georgiou</span>, Katelyn Poon, Marek Chrobak</span>
-                <span class="pub-venue">November 2024.</span>
-            </li>
-        </ul>
-
-        <hr>
-
-        <!-- Technical Skills -->
-        <h2>Technical Skills</h2>
-        <div class="skills-row">
-            <strong>Languages:</strong>
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">C++</span>
-            <span class="skill-tag">Bash</span>
-            <span class="skill-tag">LaTeX</span>
-        </div>
-        <div class="skills-row">
-            <strong>Security/Networking:</strong>
-            <span class="skill-tag">Wireshark</span>
-            <span class="skill-tag">gdb</span>
-            <span class="skill-tag">IDA Pro</span>
-        </div>
-        <div class="skills-row">
-            <strong>Crypto Tooling:</strong>
-            <span class="skill-tag">PyOpenSSL</span>
-            <span class="skill-tag">Charm-Crypto</span>
-        </div>
-        <div class="skills-row">
-            <strong>Platforms/ML:</strong>
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">AWS</span>
-            <span class="skill-tag">Linux</span>
-            <span class="skill-tag">PyTorch</span>
-            <span class="skill-tag">TensorFlow</span>
-        </div>
-
-        <hr>
-
-        
-        <!-- Footer -->
-        <footer>
-            Last updated: February 2026 &nbsp;&bull;&nbsp; Font: <a href="https://en.wikipedia.org/wiki/Computer_Modern">Computer Modern</a>
-        </footer>
-
-    </div>
+        <section class="publications" id="publications" aria-labelledby="publications-title">
+            <h2 id="publications-title">Selected publications</h2>
+            <ul class="paper-list">
+                <li class="paper">
+                    <span class="year">2026</span>
+                    <div>
+                        <h3>Surfacing Jagged Intelligence via Agentic Search for Weak-Model Wins</h3>
+                        <p class="authors">Nicholas Di, Brian R. Bartoldson, <strong>Chloe Georgiou</strong>, Hongjun Choi, Jaywon Koo, Christine Klymko, Shusen Liu, Bhavya Kailkhura, Ruben Glatt</p>
+                        <p class="venue">NeurIPS 2026 EvoRobust Workshop</p>
+                    </div>
+                </li>
+                <li class="paper">
+                    <span class="year">2026</span>
+                    <div>
+                        <h3><a href="https://arxiv.org/abs/2605.02016">What’s on Your Mind? Exploring Privacy of Mental Health Apps</a></h3>
+                        <p class="authors"><strong>Chloe Georgiou</strong>, Hans Lu, Emiliano De Cristofaro, Gene Tsudik</p>
+                        <p class="venue">arXiv preprint</p>
+                    </div>
+                </li>
+                <li class="paper">
+                    <span class="year">2026</span>
+                    <div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/11573431">Consumer Beware! Exploring Data Brokers’ CCPA Compliance</a></h3>
+                        <p class="authors">Elina van Kempen, Isita Bagayatkar, Pavel Frolikov, <strong>Chloe Georgiou</strong>, Gene Tsudik</p>
+                        <p class="venue">IEEE Symposium on Security and Privacy</p>
+                    </div>
+                </li>
+                <li class="paper">
+                    <span class="year">2024</span>
+                    <div>
+                        <h3><a href="https://doi.org/10.4230/LIPIcs.ISAAC.2024.22">On HTLC-Based Protocols for Multi-Party Cross-Chain Swaps</a></h3>
+                        <p class="authors">Emily Clark, <strong>Chloe Georgiou</strong>, Katelyn Poon, Marek Chrobak</p>
+                        <p class="venue">International Symposium on Algorithms and Computation (ISAAC)</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
 </body>
 </html>
